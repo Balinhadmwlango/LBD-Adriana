@@ -1,0 +1,40 @@
+Algoritmo "semnome"
+Var
+   SUB,X,API,P1,E1,E2,EXF,R,R1,R2,R3: real
+
+Inicio
+   escreval("Calculadora de média")
+   escreval("")
+   escreval("Digite sua nota da prova substitutiva: ")
+   leia(SUB)
+   escreval("Digite sua nota das atividades extras: ")
+   leia(X)
+   escreval("Digite sua nota da API: ")
+   leia(API)
+   escreval("Digite sua nota da prova 1: ")
+   leia(P1)
+   escreval("Digite sua nota da entrega 1: ")
+   leia(E1)
+   escreval("Digite sua nota da entrega 2: ")
+   leia(E2)
+   escreval("Digite sua nota do exame final: ")
+   leia(EXF)
+
+   limpatela
+   R<-((P1*0.5)+(E1*0.2)+(E2*0.3)+(SUB*0.15)+X)*0.5
+   R1<-((P1*0.5)+(E1*0.2)+(E2*0.3)+(SUB*0.15)+X)-5.9
+
+   se (R1>0) entao
+      R2<-(R1/R1)*API*0.5
+      R3<-R2+R
+      se (R3>EXF) entao
+         escreval("A sua nota final foi: ", R3:2:2)
+      senao
+         escreval("A sua nota final foi: ", EXF:2:2)
+      fimse
+   senao
+      escreval("Sua média já é menor que o mínimo necessário")
+   fimse
+
+
+Fimalgoritmo
