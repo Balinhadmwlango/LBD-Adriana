@@ -1,0 +1,47 @@
+import java.util.Scanner;
+
+public class MediaCP {
+    void main(){
+        double SUB,X,API,P1,E1,E2,EXF,N,N1,N2,N3;
+        int R;
+        Scanner entrada = new Scanner(System.in);
+
+        N3=0;
+        IO.println("Calculadora de média");
+        IO.println("\n Digite sua nota da prova substitutiva: ");
+        SUB = entrada.nextDouble();
+        IO.println("\n Digite sua nota das atividades extras:");
+        X = entrada.nextDouble();
+        IO.println("\n Digite sua nota da API: ");
+        API = entrada.nextDouble();
+        IO.println("\n Digite sua nota da primeira prova: ");
+        P1 = entrada.nextDouble();
+        IO.println("\n Digite sua nota da entrega 1: ");
+        E1 = entrada.nextDouble();
+        IO.println("\n Digite sua nota da entrega 2: ");
+        E2 = entrada.nextDouble();
+        IO.println("\n Você fez o exame final? 1-sim, 2-não");
+        R = entrada.nextInt();
+
+        N=((P1*0.5)+(E1*0.2)+(E2*0.3)+(SUB*0.15)+X)*0.5;
+        N1=((P1*0.5)+(E1*0.2)+(E2*0.3)+(SUB*0.15)+X)-5.9;
+
+        if (N1>0) {
+            N2=(N1/N1)*API*0.5;
+            N3=N2+N;
+        }
+
+        if (R==1){
+            IO.println("\n Qual sua nota do exame final?");
+            EXF = entrada.nextDouble();
+
+            if (N3>EXF){
+                System.out.printf("\n A sua média final foi: %.2f", N3);
+            }else{
+                System.out.printf("\n A sua média final foi: %.2f", EXF);
+            }
+        }else{
+            System.out.printf("\n A sua média final foi: %.2f", N3);
+        }
+    }
+}
